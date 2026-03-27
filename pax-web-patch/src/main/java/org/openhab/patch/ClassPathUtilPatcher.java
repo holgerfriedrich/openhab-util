@@ -47,7 +47,7 @@ public class ClassPathUtilPatcher {
         }
 
         // extract class
-        FileSystem fileSystem = FileSystems.newFileSystem(jar.toPath(), null);
+        FileSystem fileSystem = FileSystems.newFileSystem(jar.toPath(), (ClassLoader) null);
         Path source = fileSystem.getPath("/org/ops4j/pax/web/utils/ClassPathUtil.class");
         Files.copy(source, originalClass.toPath());
 
